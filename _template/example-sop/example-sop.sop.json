@@ -1,0 +1,57 @@
+{
+  "opensop": "0.7",
+  "name": "<slug>",
+  "version": "0.1.0",
+  "description": "One sentence: what this SOP does and why someone would pull it.",
+  "recipe": {
+    "source": "<author>/<slug>",
+    "install": "opensop pull <author>/<slug>@<sha>",
+    "tags": ["<tag-1>", "<tag-2>"]
+  },
+  "inputs": [
+    {
+      "name": "target_email",
+      "type": "string",
+      "required": true,
+      "description": "Placeholder input. Replace with whatever this SOP actually needs."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result_summary",
+      "type": "string",
+      "description": "Placeholder output. Replace with whatever this SOP actually produces."
+    }
+  ],
+  "steps": [
+    {
+      "id": "validate-inputs",
+      "type": "noop",
+      "name": "Validate inputs (placeholder step, no effects)",
+      "inputs": [
+        { "name": "target_email", "from": "process.inputs.target_email" }
+      ]
+    },
+    {
+      "id": "run-the-thing",
+      "type": "shell",
+      "name": "Do the work (this step has a real-world effect)",
+      "effects": "Sends one email via the API at ${env.NOTIFY_API_URL} to the address in target_email. Irreversible: the recipient receives a message.",
+      "run": "curl -sS -X POST \"$NOTIFY_API_URL/send\" -H \"Authorization: Bearer $NOTIFY_API_KEY\" -H 'Content-Type: application/json' -d \"$(jq -n --arg to \"$(jq -r .target_email <<<\"$OSL_CONTEXT\")\" '{to: $to, body: \"placeholder\"}')\"",
+      "outputs": [
+        { "name": "result_summary", "type": "string" }
+      ]
+    },
+    {
+      "id": "confirm",
+      "type": "approval",
+      "name": "Human confirms the effect landed (optional gate)",
+      "approvers": ["sop-runner"],
+      "timeout": "24h",
+      "outputs": [
+        { "name": "approved", "type": "boolean" },
+        { "name": "notes", "type": "string" }
+      ]
+    }
+  ]
+}

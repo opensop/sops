@@ -1,0 +1,10 @@
+# Fault records may contain user input data and must never be committed.
+**/fault.json
+.opensop/faults/
+
+# OS / editor / sync noise
+.DS_Store
+*.log
+*.sync-conflict-*
+.stfolder/
+.stversions/
